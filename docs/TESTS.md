@@ -87,6 +87,22 @@ Installed state in all VMs: Windows 10 22H2, Build 19045.6456 (brought up to the
 
 On the updated VMs the program correctly reports that the PC no longer receives security updates (14 missed Patch Tuesdays) and that Microsoft Defender protects the PC with current definitions. Before the update it had reported outdated definitions there.
 
+### The release file 0.3.1 from GitHub
+
+GitHub builds the program file of a release itself from the public source code. It is not bit-identical to the build from the development machine. The file `Win10EndOfSupportAssistant.exe` from release 0.3.1 was therefore downloaded on 10 December 2026, its SHA-256 checksum compared with the published one (it matches) and the standard run repeated with it in both updated VMs:
+
+Installed state in all VMs: Windows 10 22H2, Build 19045.6456 (brought up to the last state available without ESU via Windows Update).
+
+| VM | Edition | Language | Bit | Check runs | Settings applied | Everything undone | Refused without admin rights | Screenshots | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| HV-Home-EN64 | Home | English | 64 | yes | 21 of 21 | yes | yes | 6 of 6 | passed |
+| HV-Pro-EN32 | Pro | English | 32 | yes | 21 of 21 | yes | yes | 6 of 6 | passed |
+
+- HV-Home-EN64: no restore point (system protection is off after a fresh installation); the program reports this; SMBv1 was enabled before the test and is enabled again after undo (initial state restored).
+- HV-Pro-EN32: no restore point (system protection is off after a fresh installation); the program reports this.
+
+The click test with the User Account Control prompt (next section) was also run with this release file.
+
 ### ESU status on the updated Windows
 
 Microsoft does not document the ESU status values in the registry. On both updated VMs they could be observed on a real system for the first time:
@@ -97,7 +113,7 @@ Microsoft does not document the ESU status values in the registry. On both updat
 
 ## Operating the program with the mouse, including the User Account Control prompt
 
-A script operates the program in the signed-in session with real mouse clicks: open the "Hardening" page, scroll to the button, click "Apply selected settings" and confirm the program's own question with OK. Then the Windows User Account Control prompt appears. It lives on a protected desktop that no program can operate, so it is confirmed from outside with a key press on the VM's virtual keyboard. Before that, the VM screen is captured from outside. Afterwards a click on "Undo" reverts the first setting in the list, again with the prompt. Version 0.3.1, fully updated Windows 10 (the same test had passed in both VMs with versions 0.2.0 and 0.3.0 before):
+A script operates the program in the signed-in session with real mouse clicks: open the "Hardening" page, scroll to the button, click "Apply selected settings" and confirm the program's own question with OK. Then the Windows User Account Control prompt appears. It lives on a protected desktop that no program can operate, so it is confirmed from outside with a key press on the VM's virtual keyboard. Before that, the VM screen is captured from outside. Afterwards a click on "Undo" reverts the first setting in the list, again with the prompt. Version 0.3.1 (most recently the release file from GitHub), fully updated Windows 10 (the same test had passed in both VMs with versions 0.2.0 and 0.3.0 before):
 
 | VM | Edition | Bit | Active before | After clicking "Apply selected settings" and confirming the Windows prompt | After clicking "Undo" on the first setting | After clean-up | Windows prompt captured | Result |
 |---|---|---|---|---|---|---|---|---|
@@ -265,6 +281,22 @@ Installierter Stand in allen VMs: Windows 10 22H2, Build 19045.6456 (über Windo
 
 Auf den aktualisierten VMs meldet das Programm richtig, dass der PC keine Sicherheitsupdates mehr erhält (14 fehlende Patchdays) und dass Microsoft Defender mit aktuellen Signaturen schützt. Vor dem Update hatte es dort veraltete Signaturen gemeldet.
 
+### Die Release-Datei 0.3.1 von GitHub
+
+Die Programmdatei eines Release baut GitHub selbst aus dem öffentlichen Quelltext. Sie ist nicht bitgleich mit dem Build vom Entwicklungsrechner. Die Datei `Win10EndOfSupportAssistant.exe` aus Release 0.3.1 wurde deshalb am 10.12.2026 heruntergeladen, ihre SHA-256-Prüfsumme mit der veröffentlichten verglichen (sie stimmt überein) und der Standardlauf mit ihr in beiden aktualisierten VMs wiederholt:
+
+Installierter Stand in allen VMs: Windows 10 22H2, Build 19045.6456 (über Windows Update auf den letzten Stand gebracht, den es ohne ESU gibt).
+
+| VM | Edition | Sprache | Bit | Prüfung läuft | Einstellungen gesetzt | Alles zurückgenommen | Ohne Adminrechte abgelehnt | Bilder | Ergebnis |
+|---|---|---|---|---|---|---|---|---|---|
+| HV-Home-EN64 | Home | Englisch | 64 | ja | 21 von 21 | ja | ja | 6 von 6 | bestanden |
+| HV-Pro-EN32 | Pro | Englisch | 32 | ja | 21 von 21 | ja | ja | 6 von 6 | bestanden |
+
+- HV-Home-EN64: kein Wiederherstellungspunkt (Computerschutz ist nach einer frischen Installation aus), das Programm meldet das; SMBv1 war vor dem Test aktiv und ist nach dem Zurücknehmen wieder aktiv (Ausgangszustand wiederhergestellt).
+- HV-Pro-EN32: kein Wiederherstellungspunkt (Computerschutz ist nach einer frischen Installation aus), das Programm meldet das.
+
+Auch der Bedientest mit der Rückfrage der Benutzerkontensteuerung (nächster Abschnitt) lief mit dieser Release-Datei.
+
 ### ESU-Status auf dem aktualisierten Windows
 
 Die ESU-Statuswerte in der Registry sind von Microsoft nicht dokumentiert. Auf beiden aktualisierten VMs ließen sie sich zum ersten Mal an einem echten System beobachten:
@@ -275,7 +307,7 @@ Die ESU-Statuswerte in der Registry sind von Microsoft nicht dokumentiert. Auf b
 
 ## Bedienung mit der Maus und Rückfrage der Benutzerkontensteuerung
 
-Ein Skript bedient das Programm in der angemeldeten Sitzung mit echten Mausklicks: Seite „Hardening“ öffnen, bis zur Schaltfläche scrollen, „Apply selected settings“ anklicken und die Rückfrage des Programms mit OK bestätigen. Dann erscheint die Rückfrage der Windows-Benutzerkontensteuerung. Sie liegt auf einem geschützten Desktop, den kein Programm bedienen kann, und wird deshalb von außen mit einem Tastendruck über die virtuelle Tastatur der VM bestätigt. Vorher wird der Bildschirm der VM von außen fotografiert. Danach nimmt ein Klick auf „Undo“ die erste Einstellung der Liste wieder zurück, wieder mit Rückfrage. Version 0.3.0, voll aktualisiertes Windows 10 (mit Version 0.2.0 lief derselbe Test vorher ebenfalls in beiden VMs durch):
+Ein Skript bedient das Programm in der angemeldeten Sitzung mit echten Mausklicks: Seite „Hardening“ öffnen, bis zur Schaltfläche scrollen, „Apply selected settings“ anklicken und die Rückfrage des Programms mit OK bestätigen. Dann erscheint die Rückfrage der Windows-Benutzerkontensteuerung. Sie liegt auf einem geschützten Desktop, den kein Programm bedienen kann, und wird deshalb von außen mit einem Tastendruck über die virtuelle Tastatur der VM bestätigt. Vorher wird der Bildschirm der VM von außen fotografiert. Danach nimmt ein Klick auf „Undo“ die erste Einstellung der Liste wieder zurück, wieder mit Rückfrage. Version 0.3.1 (zuletzt mit der Release-Datei von GitHub), voll aktualisiertes Windows 10 (mit den Versionen 0.2.0 und 0.3.0 lief derselbe Test vorher ebenfalls in beiden VMs durch):
 
 | VM | Edition | Bit | Aktiv vorher | Nach Klick auf „Apply selected settings“ und Bestätigen der Windows-Rückfrage | Nach Klick auf „Undo“ bei der ersten Einstellung | Nach dem Aufräumen | Windows-Rückfrage im Bild | Ergebnis |
 |---|---|---|---|---|---|---|---|---|
