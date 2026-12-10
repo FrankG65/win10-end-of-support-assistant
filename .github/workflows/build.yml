@@ -1,0 +1,40 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build
+        run: dotnet build src/Win10EndOfSupportAssistant -c Release -o out
+      - name: Self-test (read-only)
+        shell: pwsh
+        run: |
+          $p = Start-Process out\Win10EndOfSupportAssistant.exe -ArgumentList '--check','--json','--out','check.json' -Wait -PassThru
+          Get-Content check.json
+          if ($p.ExitCode -gt 2) { exit 1 }
+      - name: Checksum
+        shell: pwsh
+        run: (Get-FileHash out\Win10EndOfSupportAssistant.exe -Algorithm SHA256).Hash + '  Win10EndOfSupportAssistant.exe' | Out-File out\SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Win10EndOfSupportAssistant
+          path: |
+            out/Win10EndOfSupportAssistant.exe
+            out/SHA256SUMS.txt
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/Win10EndOfSupportAssistant.exe
+            out/SHA256SUMS.txt
